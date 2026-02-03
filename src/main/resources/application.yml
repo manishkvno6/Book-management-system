@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: 15_web_MVC_LogIn_pg
+  datasource:
+    url: jdbc:mysql://localhost:3306/sbms
+    username: root
+    password: test
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  devtools:
+    restart:
+      enabled: true
+

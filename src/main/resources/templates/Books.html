@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Books Record</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<script>
+	function confirmDelete(bookId){
+		return confirm("Are you sure, want to delete?")
+	}
+	
+</script>
+	
+
+<body>
+	<div class="container">
+		<h1>Book Info!</h1>
+		<a href="loadForm" class="btn btn-primary mb-3">Add New Book </a>
+
+		<table class="table table-bordered table-striped">
+			<thead>
+				<tr>
+					<th>BookId</th>
+					<th>BookName</th>
+					<th>BookPrice</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+
+			<tbody>
+				<tr th:each="book : ${book}">
+					<td th:text="${book.bookId}"></td>
+					<td th:text="${book.bookName}"></td>
+					<td th:text="${book.bookPrice}"></td>
+					<td>
+						<a th:href="@{/edit?(bookId=${book.bookId})}"
+						class="btn btn-secondary">Edit</a>
+						
+						<a th:href="@{/delete?(bookId=${book.bookId})}" 
+						class="btn btn-danger" 
+						onclick="return confirmDelete()">Delete</a>
+					</td>
+				</tr>
+
+				<tr th:if="${book.isEmpty()}">
+					<td colspan="4">No Records Found!!!</td>
+				</tr>
+			</tbody>
+
+		</table>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+		integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+		crossorigin="anonymous"></script>
+</body>
+
+</html>
